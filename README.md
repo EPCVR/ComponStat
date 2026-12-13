@@ -1,7 +1,7 @@
 # ComponStat
 C# Libary for viewing component status
 
-##Compatible with:
+##  Compatible with:
   Nvidia GPUs
   Partial AMD GPUs
   Some SSDs
