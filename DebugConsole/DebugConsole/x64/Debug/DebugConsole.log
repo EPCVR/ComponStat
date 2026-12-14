@@ -1,0 +1,7 @@
+﻿  Scanning sources for module dependencies...
+  Debug.h
+  Compiling...
+  Debug.h
+  Debug.cpp
+     Creating library D:\ComponStat\build\ComponStat.Debug.lib and object D:\ComponStat\build\ComponStat.Debug.exp
+  DebugConsole.vcxproj -> D:\ComponStat\build\ComponStat.Debug.dll

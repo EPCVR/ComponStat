@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\Debug.h.obj",
+            "outputs": [
+                "D:\\ComponStat\\DebugConsole\\DebugConsole\\x64\\Debug\\vc145.pdb",
+                "x64\\Debug\\",
+                "D:\\ComponStat\\DebugConsole\\DebugConsole\\x64\\Debug\\Debug.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "Debug.h",
+                    "source-path": "d:\\componstat\\debugconsole\\debugconsole\\debug.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\Debug.obj",
+            "outputs": [
+                "x64\\Debug\\Debug.h_5DBDFE406CBA2FB4.ifc.dt.module.json",
+                "x64\\Debug\\Debug.h_5DBDFE406CBA2FB4.ifc.dt.d.json",
+                "x64\\Debug\\Debug.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "D:\\ComponStat\\DebugConsole\\DebugConsole\\Debug.h",
+                    "source-path": "d:\\componstat\\debugconsole\\debugconsole\\debug.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

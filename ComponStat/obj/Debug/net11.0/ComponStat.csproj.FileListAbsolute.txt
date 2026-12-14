@@ -11,3 +11,5 @@ D:\ComponStat\ComponStat\obj\Debug\net11.0\ComponStat.dll
 D:\ComponStat\ComponStat\obj\Debug\net11.0\refint\ComponStat.dll
 D:\ComponStat\ComponStat\obj\Debug\net11.0\ComponStat.pdb
 D:\ComponStat\ComponStat\obj\Debug\net11.0\ref\ComponStat.dll
+D:\ComponStat\build\ComponStat.xml
+D:\ComponStat\ComponStat\obj\Debug\net11.0\ComponStat.xml

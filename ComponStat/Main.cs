@@ -22,21 +22,57 @@ namespace ComponStat
     }
 
     internal class Check
-    {
-        public static void Initialize()
+    {   /// <summary>
+        /// Starts the sensor outputs.
+        /// </summary>
+        /// <param name="debugConsole">Enables/Disables Debug Console</param>
+        public static void Initialize(bool debugConsole)
         {
+            Debug.SetEnabled(debugConsole);
+            Admin.Request();
+            while (!Admin.IsAdmin)
+            {
+                Admin.Request();
+                string time = DateTime.Now.ToString("HH:mm:ss");
+                Debug.Error("Needs Admin");
+            }
+            
             MainVar.computer.IsCpuEnabled = true;
+            if (MainVar.computer.IsCpuEnabled == true) { Debug.Success("CPU Enabled"); }
+            else { Debug.Error("Failed to enable CPU"); }
+            
             MainVar.computer.IsGpuEnabled = true;
+            if (MainVar.computer.IsGpuEnabled == true) { Debug.Success("CPU Enabled"); }
+            else { Debug.Error("Failed to enable GPU"); }
+            
             MainVar.computer.IsMemoryEnabled = true;
+            if (MainVar.computer.IsMemoryEnabled == true) { Debug.Success("CPU Enabled"); }
+            else { Debug.Error("Failed to enable Memory"); }
+            
             MainVar.computer.IsStorageEnabled = true;
+            if (MainVar.computer.IsStorageEnabled == true) { Debug.Success("CPU Enabled"); }
+            else { Debug.Error("Failed to enable Storage"); }
+            
             MainVar.computer.IsMotherboardEnabled = true;
+            Debug.Info("Motherboard is never used");
+            if (MainVar.computer.IsMotherboardEnabled == true) { Debug.Success("CPU Enabled"); }
+            else { Debug.Error("Failed to enable Motherboard"); }
+            
             MainVar.computer.IsControllerEnabled = true;
+            Debug.Info("Controller is never used");
+            if (MainVar.computer.IsControllerEnabled == true) { Debug.Success("CPU Enabled"); }
+            else { Debug.Error("Failed to enable Controller"); }
+            
             MainVar.computer.IsNetworkEnabled = true;
+            Debug.Info("Network is never used");
+            if (MainVar.computer.IsNetworkEnabled == true) { Debug.Success("CPU Enabled"); }
+            else { Debug.Error("Failed to enable Network"); }
+            
             MainVar.computer.Open();
             HardwareInfo.LoadRamHardwareInfo();
-            VAR.hardwareTimer.Interval = 1000;
-            VAR.hardwareTimer.Tick += HardwareInfo.HardwareTimer_Tick;
-            VAR.hardwareTimer.Start();
+            Hardware.hardwareTimer.Interval = 1000;
+            Hardware.hardwareTimer.Tick += HardwareInfo.HardwareTimer_Tick;
+            Hardware.hardwareTimer.Start();
             HardwareInfo.UpdateHardware();
         }
     }
@@ -93,11 +129,11 @@ namespace ComponStat
                     ? $"{summary} ({sticks.Count} sticks)"
                     : "System Memory";
 
-                VAR.ramName = MainVar._cachedRamName;
+                Hardware.RAM.Name = MainVar._cachedRamName;
             }
             catch (Exception ex)
             {
-                VAR.ramName = "System Memory";
+                Hardware.RAM.Name = "System Memory";
 
                 System.Diagnostics.Debug.WriteLine(ex.Message);
             }
@@ -124,19 +160,19 @@ namespace ComponStat
                     double value2 = num2 / 1048576.0;
                     double value3 = Math.Clamp(num3 / num * 100.0, 0.0, 100.0);
                     double num5 = ((MainVar._totalPhysicalGb > 0.0) ? MainVar._totalPhysicalGb : num4);
-                    VAR.ramUsed = Math.Round(value, 1);
-                    VAR.ramTotal = Math.Round(num4, 1);
-                    VAR.ramFree = Math.Round(value2, 1);
-                    VAR.ramUsage = Math.Round(value3, 1);
+                    Hardware.RAM.SpaceUsed = Math.Round(value, 1);
+                    Hardware.RAM.SpaceTotal = Math.Round(num4, 1);
+                    Hardware.RAM.SpaceFree = Math.Round(value2, 1);
+                    Hardware.RAM.Usage = Math.Round(value3, 1);
                     item.Dispose();
                 }
             }
             catch (Exception ex)
             {
-                VAR.ramUsed = 0.0;
-                VAR.ramFree = 0.0;
-                VAR.ramUsage = 0.0;
-                Debug.WriteLine(ex.Message);
+                Hardware.RAM.SpaceUsed = 0.0;
+                Hardware.RAM.SpaceFree = 0.0;
+                Hardware.RAM.Usage = 0.0;
+                Debug.Error(ex.Message);
             }
 
             UpdateRam();
@@ -150,7 +186,7 @@ namespace ComponStat
                 #region NVidia GPU
                 if (item.HardwareType == HardwareType.GpuNvidia)
                 {
-                    VAR.gpuNameNvidia = item.Name;
+                    Hardware.GPU.Nvidia.Name = item.Name;
                     ISensor[] sensors = item.Sensors;
                     foreach (ISensor sensor in sensors)
                     {
@@ -159,18 +195,18 @@ namespace ComponStat
                             float value = sensor.Value.Value;
                             if (sensor.SensorType == SensorType.Load && sensor.Name == "GPU Core")
                             {
-                                VAR.gpuUsageNvidia = Math.Round(value, 2);
+                                Hardware.GPU.Nvidia.Usage = Math.Round(value, 2);
                             }
 
                             if (sensor.SensorType == SensorType.Temperature && sensor.Name == "GPU Core")
                             {
-                                VAR.gpuTempNvidia = Math.Round(value, 1);
+                                Hardware.GPU.Nvidia.Temperature = Math.Round(value, 1);
                             }
 
                             if (sensor.SensorType == SensorType.Throughput && sensor.Name == "GPU Memory Used")
                             {
                                 float num = value / 1024f;
-                                VAR.gpuVramNvidia = Math.Round(num, 1);
+                                Hardware.GPU.Nvidia.VRAM = Math.Round(num, 1);
                             }
                         }
                     }
@@ -179,7 +215,7 @@ namespace ComponStat
                 #region AMD GPU
                 else if (item.HardwareType == HardwareType.GpuAmd)
                 {
-                    VAR.gpuNameAMD = item.Name;
+                    Hardware.GPU.AMD.Name = item.Name;
                     ISensor[] sensors2 = item.Sensors;
                     foreach (ISensor sensor2 in sensors2)
                     {
@@ -188,7 +224,7 @@ namespace ComponStat
                             float value2 = sensor2.Value.Value;
                             if (sensor2.SensorType == SensorType.Load && sensor2.Name == "GPU Core")
                             {
-                                VAR.gpuUsageAMD = Math.Round(value2, 2);
+                                Hardware.GPU.AMD.Usage = Math.Round(value2, 2);
                             }
                         }
                     }
@@ -203,7 +239,7 @@ namespace ComponStat
                 #region Storage
                 if (item.HardwareType == HardwareType.Storage)
                 {
-                    VAR.storageName = item.Name;
+                    Hardware.Storage.Name = item.Name;
                     ISensor[] sensors3 = item.Sensors;
                     foreach (ISensor sensor3 in sensors3)
                     {
@@ -212,7 +248,7 @@ namespace ComponStat
                             float value3 = sensor3.Value.Value;
                             if (sensor3.SensorType == SensorType.Load && sensor3.Name == "SSD Total")
                             {
-                                VAR.storageUsage = Math.Round(value3, 2);
+                                Hardware.Storage.Usage = Math.Round(value3, 2);
                             }
                         }
                     }
@@ -221,7 +257,7 @@ namespace ComponStat
                 #region CPU
                 if (item.HardwareType != HardwareType.Cpu)
                 {
-                    VAR.cpuName = item.Name;
+                    Hardware.CPU.Name = item.Name;
                     ISensor[] sensors4 = item.Sensors;
                     foreach (ISensor sensor4 in sensors4)
                     {
@@ -230,25 +266,142 @@ namespace ComponStat
                             float value4 = sensor4.Value.Value;
                             if (sensor4.SensorType == SensorType.Load && sensor4.Name == "CPU Total")
                             {
-                                VAR.cpuUsage = Math.Round(value4, 2);
+                                Hardware.CPU.Usage = Math.Round(value4, 2);
                             }
 
                             if (sensor4.SensorType == SensorType.Temperature && (sensor4.Name == "CPU Package" || sensor4.Name == "Core (Tctl/Tdie)"))
                             {
-                                VAR.cpuTemp = Math.Round(value4, 1);
+                                Hardware.CPU.Temperature = Math.Round(value4, 1);
                             }
                             int coreNum = 1;
                             if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
                             {
                                 coreNum = coreNum + 1;
                                 float num2 = value4;
-                                VAR.cpuClock1 = Math.Round(num2, 1);
+                                Hardware.CPU.ClockSpeed.Core1 = Math.Round(num2, 1);
                             }
                             if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
                             {
                                 coreNum = coreNum + 1;
                                 float num2 = value4;
-                                VAR.cpuClock2 = Math.Round(num2, 1);
+                                Hardware.CPU.ClockSpeed.Core2 = Math.Round(num2, 1);
+                            }
+                            if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
+                            {
+                                coreNum = coreNum + 1;
+                                float num2 = value4;
+                                Hardware.CPU.ClockSpeed.Core3 = Math.Round(num2, 1);
+                            }
+                            if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
+                            {
+                                coreNum = coreNum + 1;
+                                float num2 = value4;
+                                Hardware.CPU.ClockSpeed.Core4 = Math.Round(num2, 1);
+                            }
+                            if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
+                            {
+                                coreNum = coreNum + 1;
+                                float num2 = value4;
+                                Hardware.CPU.ClockSpeed.Core5 = Math.Round(num2, 1);
+                            }
+                            if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
+                            {
+                                coreNum = coreNum + 1;
+                                float num2 = value4;
+                                Hardware.CPU.ClockSpeed.Core6 = Math.Round(num2, 1);
+                            }
+                            if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
+                            {
+                                coreNum = coreNum + 1;
+                                float num2 = value4;
+                                Hardware.CPU.ClockSpeed.Core7 = Math.Round(num2, 1);
+                            }
+                            if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
+                            {
+                                coreNum = coreNum + 1;
+                                float num2 = value4;
+                                Hardware.CPU.ClockSpeed.Core8 = Math.Round(num2, 1);
+                            }
+                            if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
+                            {
+                                coreNum = coreNum + 1;
+                                float num2 = value4;
+                                Hardware.CPU.ClockSpeed.Core9 = Math.Round(num2, 1);
+                            }
+                            else
+                            {
+                                Hardware.CPU.CoreAmt = coreNum - 1;
+                            }
+                            if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
+                            {
+                                coreNum = coreNum + 1;
+                                float num2 = value4;
+                                Hardware.CPU.ClockSpeed.Core10 = Math.Round(num2, 1);
+                            }
+                            else
+                            {
+                                Hardware.CPU.CoreAmt = coreNum - 1;
+                            }
+                            if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
+                            {
+                                coreNum = coreNum + 1;
+                                float num2 = value4;
+                                Hardware.CPU.ClockSpeed.Core11 = Math.Round(num2, 1);
+                            }
+                            else
+                            {
+                                Hardware.CPU.CoreAmt = coreNum - 1;
+                            }
+                            if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
+                            {
+                                coreNum = coreNum + 1;
+                                float num2 = value4;
+                                Hardware.CPU.ClockSpeed.Core12 = Math.Round(num2, 1);
+                            }
+                            else
+                            {
+                                Hardware.CPU.CoreAmt = coreNum - 1;
+                            }
+                            if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
+                            {
+                                coreNum = coreNum + 1;
+                                float num2 = value4;
+                                Hardware.CPU.ClockSpeed.Core13 = Math.Round(num2, 1);
+                            }
+                            else
+                            {
+                                Hardware.CPU.CoreAmt = coreNum - 1;
+                            }
+                            if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
+                            {
+                                coreNum = coreNum + 1;
+                                float num2 = value4;
+                                Hardware.CPU.ClockSpeed.Core14 = Math.Round(num2, 1);
+                            }
+                            else
+                            {
+                                Hardware.CPU.CoreAmt = coreNum - 1;
+                            }
+                            if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
+                            {
+                                coreNum = coreNum + 1;
+                                float num2 = value4;
+                                Hardware.CPU.ClockSpeed.Core15 = Math.Round(num2, 1);
+                            }
+                            else
+                            {
+                                Hardware.CPU.CoreAmt = coreNum - 1;
+                            }
+                            if (sensor4.SensorType == SensorType.Clock && (sensor4.Name == $"CPU Core #{coreNum}" || sensor4.Name == $"Core #{coreNum}"))
+                            {
+                                coreNum = coreNum + 1;
+                                float num2 = value4;
+                                Hardware.CPU.ClockSpeed.Core16 = Math.Round(num2, 1);
+                                Hardware.CPU.CoreAmt = 16;
+                            }
+                            else
+                            {
+                                Hardware.CPU.CoreAmt = coreNum - 1;
                             }
                         }
                     }

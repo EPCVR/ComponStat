@@ -1,0 +1,161 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ComponStat</name>
+    </assembly>
+    <members>
+        <member name="M:ComponStat.Check.Initialize(System.Boolean)">
+            <summary>
+            Starts the sensor outputs.
+            </summary>
+            <param name="debugConsole">Enables/Disables Debug Console</param>
+        </member>
+        <member name="T:ComponStat.Hardware">
+            <summary>
+            All Hardware Info
+            </summary>
+        </member>
+        <member name="T:ComponStat.Hardware.CPU">
+            <summary>
+            <list type="bullet">
+            <item><description>Name (CPU Name/Model)</description></item>
+            <item><description>Temperature (CPU Temperature)</description></item>
+            <item><description>Usage (CPU Usage)</description></item>
+            <item><description>Core Amt (CPU Core Count)</description></item>
+            </list>
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.CPU.CoreAmt">
+            <summary>
+            Amount of cores the CPU has (MAX SUPPORTED is 16).
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.CPU.Name">
+            <summary>
+            CPU Model/Name.
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.CPU.Temperature">
+            <summary>
+            CPU Temperature.
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.CPU.Usage">
+            <summary>
+            CPU Usage.
+            </summary>
+        </member>
+        <member name="T:ComponStat.Hardware.GPU">
+            <summary>
+            GPU Information
+            <list type="bullet">
+            <item><description>Nvidia (Full Support)</description></item>
+            <item><description>AMD (Partial Support)</description></item>
+            </list>
+            </summary>
+        </member>
+        <member name="T:ComponStat.Hardware.GPU.Nvidia">
+            <summary>
+            <list type="bullet">
+            <item><description>Name (GPU Name/Model)</description></item>
+            <item><description>Temperature (GPU Temperature)</description></item>
+            <item><description>Usage (GPU Usage)</description></item>
+            <item><description>Vram (GPU VRam)</description></item>
+            </list>
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.GPU.Nvidia.Name">
+            <summary>
+            GPU Name/Model
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.GPU.Nvidia.Temperature">
+            <summary>
+            GPU Temperature
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.GPU.Nvidia.Usage">
+            <summary>
+            GPU Usage percent
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.GPU.Nvidia.VRAM">
+            <summary>
+            GPU VRam
+            </summary>
+        </member>
+        <member name="T:ComponStat.Hardware.GPU.AMD">
+            <summary>
+            <list type="bullet">
+            <item><description>Name (GPU Name/Model)</description></item>
+            <item><description>Usage (GPU Usage)</description></item>
+            </list>
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.GPU.AMD.Name">
+            <summary>
+            Name (GPU Name/Model)
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.GPU.AMD.Usage">
+            <summary>
+            Usage (GPU Usage Percent)
+            </summary>
+        </member>
+        <member name="T:ComponStat.Hardware.RAM">
+            <summary>
+            <list type="bullet">
+            <item><description>Name (RAM Name)</description></item>
+            <item><description>SpaceUsed (RAM space used)</description></item>
+            <item><description>SpaceFree (RAM space free)</description></item>
+            <item><description>SpaceTotal (RAM space Total)</description></item>
+            <item><description>Usage (RAM Usage)</description></item>
+            </list>
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.RAM.Name">
+            <summary>
+            Ram Name
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.RAM.SpaceUsed">
+            <summary>
+            RAM Space Used
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.RAM.SpaceFree">
+            <summary>
+            Ram Space Free
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.RAM.SpaceTotal">
+            <summary>
+            Ram Space Total
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.RAM.Usage">
+            <summary>
+            Ram Usage
+            </summary>
+        </member>
+        <member name="T:ComponStat.Hardware.Storage">
+            <summary>
+            <list type="bullet">
+            <item><description>Name (SSD Name)</description></item>
+            <item><description>SpaceUsed (SSD SpaceUsed)</description></item>
+            <item><description>Usage (SSD Usage)</description></item>
+            </list>
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.Storage.Name">
+            <summary>
+            SSD Name
+            </summary>
+        </member>
+        <member name="P:ComponStat.Hardware.Storage.Usage">
+            <summary>
+            SSD Usage
+            </summary>
+        </member>
+    </members>
+</doc>

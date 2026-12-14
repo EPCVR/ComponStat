@@ -1,7 +1,13 @@
 <Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
   <Folder Name="/Solution Items/">
     <File Path="Directory.Build.Props" />
   </Folder>
   <Project Path="ComponStat/ComponStat.csproj" />
+  <Project Path="DebugConsole/DebugConsole/DebugConsole.vcxproj" Id="7ef759b3-9fd5-4ec9-ad48-a5e51976c99b" />
   <Project Path="LHM.SensorCheck/LHM.SensorCheck.csproj" />
 </Solution>
