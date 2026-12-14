@@ -1,5 +1,6 @@
 # ComponStat
-C# Libary for viewing component status
+ComponStat is a C# Libary for viewing component status and information,\
+for an example: **Usage, Temperature, VRam, Ram, Storage, Usage,** and **Clock Speeds.**
 
 ## How to use:
 Make sure to type **`Check.Initialize();`**\
