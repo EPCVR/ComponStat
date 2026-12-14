@@ -3,8 +3,10 @@ ComponStat is a C# Libary for viewing component status and information,\
 for an example: **Usage, Temperature, VRam, Ram, Storage, Usage,** and **Clock Speeds.**
 
 ## How to use:
+**Install LibreHardwareManager** through _NuGet Package Manager_
 Make sure to type **`Check.Initialize();`**\
-Also  all of the info is in **`ComponStat.VAR`**
+Admin is required for it to access advanced sensors (ex. Temperature)
+Also all of the info is in **`ComponStat.Hardware`**
 
 ## Compatible with:
   Nvidia GPUs\
@@ -16,11 +18,16 @@ Also  all of the info is in **`ComponStat.VAR`**
 
 # Examples:
 
-### Display CPU Name:
+### Display CPU Statistics:
 
 ```
-using ComponStat;
+using static ComponStat.Hardware;
 
 Check.Initialize();
-Console.WriteLine("CPU Name: " + VAR.cpuName);
+Console.WriteLine($"""
+CPU Name: {CPU.Name}
+CPU Core Amount: {CPU.coreAmt}
+CPU Temperature: {CPU.Temperature}
+CPU Usage {CPU.Usage}
+""");
 ```
