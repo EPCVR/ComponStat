@@ -1,0 +1,17 @@
+D:\ComponStat\build\LHM.SensorCheck.exe
+D:\ComponStat\build\LHM.SensorCheck.deps.json
+D:\ComponStat\build\LHM.SensorCheck.runtimeconfig.json
+D:\ComponStat\build\LHM.SensorCheck.runtimeconfig.dev.json
+D:\ComponStat\build\LHM.SensorCheck.dll
+D:\ComponStat\build\LHM.SensorCheck.pdb
+D:\ComponStat\LHM.SensorCheck\obj\Debug\net11.0\LHM.SensorCheck.csproj.AssemblyReference.cache
+D:\ComponStat\LHM.SensorCheck\obj\Debug\net11.0\LHM.SensorCheck.GeneratedMSBuildEditorConfig.editorconfig
+D:\ComponStat\LHM.SensorCheck\obj\Debug\net11.0\LHM.SensorCheck.AssemblyInfoInputs.cache
+D:\ComponStat\LHM.SensorCheck\obj\Debug\net11.0\LHM.SensorCheck.AssemblyInfo.cs
+D:\ComponStat\LHM.SensorCheck\obj\Debug\net11.0\LHM.SensorCheck.csproj.CoreCompileInputs.cache
+D:\ComponStat\LHM.SensorCheck\obj\Debug\net11.0\LHM.Sens.3911C0AF.Up2Date
+D:\ComponStat\LHM.SensorCheck\obj\Debug\net11.0\LHM.SensorCheck.dll
+D:\ComponStat\LHM.SensorCheck\obj\Debug\net11.0\refint\LHM.SensorCheck.dll
+D:\ComponStat\LHM.SensorCheck\obj\Debug\net11.0\LHM.SensorCheck.pdb
+D:\ComponStat\LHM.SensorCheck\obj\Debug\net11.0\LHM.SensorCheck.genruntimeconfig.cache
+D:\ComponStat\LHM.SensorCheck\obj\Debug\net11.0\ref\LHM.SensorCheck.dll

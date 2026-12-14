@@ -1,0 +1,13 @@
+D:\ComponStat\build\ComponStat.deps.json
+D:\ComponStat\build\ComponStat.dll
+D:\ComponStat\build\ComponStat.pdb
+D:\ComponStat\ComponStat\obj\Debug\net11.0\ComponStat.csproj.AssemblyReference.cache
+D:\ComponStat\ComponStat\obj\Debug\net11.0\ComponStat.GeneratedMSBuildEditorConfig.editorconfig
+D:\ComponStat\ComponStat\obj\Debug\net11.0\ComponStat.AssemblyInfoInputs.cache
+D:\ComponStat\ComponStat\obj\Debug\net11.0\ComponStat.AssemblyInfo.cs
+D:\ComponStat\ComponStat\obj\Debug\net11.0\ComponStat.csproj.CoreCompileInputs.cache
+D:\ComponStat\ComponStat\obj\Debug\net11.0\ComponStat.csproj.Up2Date
+D:\ComponStat\ComponStat\obj\Debug\net11.0\ComponStat.dll
+D:\ComponStat\ComponStat\obj\Debug\net11.0\refint\ComponStat.dll
+D:\ComponStat\ComponStat\obj\Debug\net11.0\ComponStat.pdb
+D:\ComponStat\ComponStat\obj\Debug\net11.0\ref\ComponStat.dll

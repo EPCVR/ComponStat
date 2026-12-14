@@ -1,0 +1,7 @@
+﻿<Project>
+	<PropertyGroup>
+		<OutDir>D:\ComponStat\build\</OutDir>
+
+		<UseCommonOutputDirectory>true</UseCommonOutputDirectory>
+	</PropertyGroup>
+</Project>
