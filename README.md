@@ -8,6 +8,10 @@ Make sure to type **`Check.Initialize();`**\
 Admin is required for it to access advanced sensors (ex. Temperature)
 Also all of the info is in **`ComponStat.Hardware`**
 
+### Enable Debug:
+**Add ComponStat.Debug.dll** as a dependency then use\
+`Check.Initialize(true);`
+
 ## Compatible with:
   Nvidia GPUs\
   AMD GPUs (Partially)\
@@ -21,13 +25,31 @@ Also all of the info is in **`ComponStat.Hardware`**
 ### Display CPU Statistics:
 
 ```
+using ComponStat;
 using static ComponStat.Hardware;
 
-Check.Initialize();
+Check.Initialize(true);
 Console.WriteLine($"""
 CPU Name: {CPU.Name}
 CPU Core Amount: {CPU.coreAmt}
 CPU Temperature: {CPU.Temperature}
 CPU Usage {CPU.Usage}
 """);
+```
+
+### Close if CPU Usage >= 75%
+```
+using System.Threading.Tasks;
+using ComponStat;
+using static ComponStat.Hardware;
+
+Check.Initialize(false)
+while (True)
+{
+  if (CPU.Usage >= 75)
+  {
+    Environment.Exit(0);
+  }
+  await Task.Delay(10000);
+}
 ```
