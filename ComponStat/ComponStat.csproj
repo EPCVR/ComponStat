@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
 	<ApplicationManifest>app.manifest</ApplicationManifest>
 	<GenerateDocumentationFile>true</GenerateDocumentationFile>
+	<RepositoryUrl>https://github.com/EPCVR/ComponStat</RepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>
