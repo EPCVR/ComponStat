@@ -10,7 +10,7 @@ Also all of the info is in **`ComponStat.Hardware`**
 
 ### Enable Debug:
 **Add ComponStat.Debug.dll** as a dependency then use\
-`Check.Initialize(true);`
+`Check.Initialize(true);` to enable debug on Initialization.
 
 ## Compatible with:
   Nvidia GPUs\
@@ -19,6 +19,17 @@ Also all of the info is in **`ComponStat.Hardware`**
   Intel CPUs\
   AMD CPUs\
   _Some_ RAM
+
+# Structure:
+Hardware
+  CPU
+    ClockSpeeds
+  GPU
+    Nvidia
+    AMD
+  Memory
+  Storage
+
 
 # Examples:
 
