@@ -4,8 +4,10 @@ for an example: **Usage, Temperature, VRam, Ram, Storage, Usage,** and **Clock S
 
 ## How to use:
 **Install LibreHardwareManager** through _NuGet Package Manager_
-Make sure to type **`Check.Initialize();`**\
-Admin is required for it to access advanced sensors (ex. Temperature)
+Make sure to type **`Check.Initialize();`** to start getting component data\
+Type **`Check.EndProgram();`** to stop rendering component data
+
+Admin is required for it to access advanced sensors (ex. Temperature)\
 Also all of the info is in **`ComponStat.Hardware`**
 
 ### Enable Debug:
