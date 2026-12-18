@@ -74,10 +74,10 @@ Hardware\
 ║╠SpaceUsed\
 ║╠SpaceFree\
 ║╠SpaceTotal\
-║╚Usage
-║
-╠Storage
-║╠Name
+║╚Usage\
+║\
+╠Storage\
+║╠Name\
 ║╚Usage\
 ║\
 ╠components\
