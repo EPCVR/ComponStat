@@ -23,6 +23,7 @@ Also all of the info is in **`ComponStat.Hardware`**
   _Some_ RAM
 
 # Structure:
+Cores are Logical Proccesors
 Hardware
   CPU
     ClockSpeeds
