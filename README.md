@@ -1,5 +1,6 @@
 # ComponStat
 ![Downloads](https://img.shields.io/github/downloads/EPCVR/ComponStat/total.svg)
+![Release](https://img.shields.io/github/v/release/EPCVR/ComponStat)\
 ComponStat is a C# Libary for viewing component status and information,\
 for an example: **Usage, Temperature, VRam, Ram, Storage, Usage,** and **Clock Speeds.**
 
