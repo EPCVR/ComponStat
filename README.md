@@ -1,5 +1,5 @@
 # ComponStat
-ComponStat is a C# Libary for viewing component status and information,\
+ComponStat is a C# Libary for viewing component status and information,\https://github.com/EPCVR/ComponStat/edit/main/README.md
 for an example: **Usage, Temperature, VRam, Ram, Storage, Usage,** and **Clock Speeds.**
 
 ## How to use:
@@ -21,19 +21,10 @@ Also all of the info is in **`ComponStat.Hardware`**
   Intel CPUs\
   AMD CPUs\
   _Some_ RAM
-
-# Structure:
-Cores are Logical Proccesors
-Hardware
-  CPU
-    ClockSpeeds
-  GPU
-    Nvidia
-    AMD
-  Memory
-  Storage
-
+  
 # Directory
+Cores are Logical Proccesors.
+
 Check\
 ╠Initialize\
 ╚EndProgram\
