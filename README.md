@@ -1,5 +1,5 @@
 # ComponStat
-ComponStat is a C# Libary for viewing component status and information,\https://github.com/EPCVR/ComponStat/edit/main/README.md
+ComponStat is a C# Libary for viewing component status and information,\
 for an example: **Usage, Temperature, VRam, Ram, Storage, Usage,** and **Clock Speeds.**
 
 ## How to use:
